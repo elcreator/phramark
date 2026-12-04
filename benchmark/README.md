@@ -354,13 +354,15 @@ So the answer to "evo-manticore" is: not a stack, not a faster one either, at th
 
 Full matrix (`benchmark/scripts/matrix 30`, `DURATION=60s`, `ROUNDS=1`) on one Windows 11 laptop with Docker Desktop, 8 FPM workers, load generator on the same host, 2026-11-06. A smoke run that shows every cell working; single rounds on a shared machine, so treat differences below ~20 % as noise. The Evolution FPM stacks ran on Evolution 3.6.x@a8a0c26 with `--versions=evo@3.6.x --repeats=5` the same day and the FrankenPHP stacks, served without nginx, on 2026-11-07: five repetitions per cell, their spread shown as whiskers on the site. Sortable at https://phramark.artur.work; regenerate with `php benchmark/scripts/summary.php`. The versions table names exactly what ran, per stack, linked to the source repositories.
 
+On 2026-12-04, Evolution CMS 3.5.12 and the current 3.6.x branch ran on PHP-FPM alongside Drupal, TYPO3, Winter CMS, and MODX Revolution. The run used 30 offered requests/sec for 60 seconds and five repetitions of each guest and admin cell with JIT off and tracing. The 3.5.12 tag at `500d221` declares 3.5.11 internally. The 3.6.x admin fixture used the plain textarea with `use_editor=0` and CodeMirror disabled. Earlier measurements are retained alongside this run.
+
 ### Versions tested
 
-Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 8.4.7, nginx/1.27.5, OPcache validate_timestamps=0, memory_consumption=512, max_accelerated_files=100000.
+Recorded from the running containers on 2026-12-04T04:49:49Z: PHP 8.4.28, MySQL 8.4.13, nginx/1.27.5, OPcache validate_timestamps=0, memory_consumption=512, max_accelerated_files=100000.
 
 | Stack | Components (exact versions) |
 | --- | --- |
-| evo-parser | [PHP](https://github.com/php/php-src) 8.4.27, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5.9 (branch 3.5.x@6413fdc, 2026-10-31), [illuminate/database](https://github.com/illuminate/database) v12.70.2 |
+| evo-parser | [PHP](https://github.com/php/php-src) 8.4.28, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5.11 (tag 3.5.12@500d221, 2026-12-01), [illuminate/database](https://github.com/illuminate/database) v12.70.2 |
 | evo-latte | [PHP](https://github.com/php/php-src) 8.4.26, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5.9 (branch 3.5.x@c16d07e, 2026-10-15), [elcreator/alattex](https://github.com/elcreator/aLatteX) 0.5.0, [illuminate/database](https://github.com/illuminate/database) v12.70.0, [latte/latte](https://github.com/nette/latte) v3.1.6 |
 | evo-latte-parser | [PHP](https://github.com/php/php-src) 8.4.26, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5.9 (branch 3.5.x@c16d07e, 2026-10-15), [elcreator/alattex](https://github.com/elcreator/aLatteX) 0.5.0, [illuminate/database](https://github.com/illuminate/database) v12.70.0, [latte/latte](https://github.com/nette/latte) v3.1.6 |
 | evo-phalcon | [PHP](https://github.com/php/php-src) 8.4.26, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.5.9 (branch 3.5.x@c16d07e, 2026-10-15), [elcreator/alattex](https://github.com/elcreator/aLatteX) 0.5.0, [elcreator/aphalcon](https://github.com/elcreator/aPhalcon) dev-local (evo/aPhalcon@1c92644748139ad3), [illuminate/database](https://github.com/illuminate/database) v12.70.0, [latte/latte](https://github.com/nette/latte) v3.1.6, [phalcon (extension)](https://github.com/phalcon/cphalcon) 5.9.3 |
@@ -373,22 +375,26 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 | evo-phalcon-worker | [PHP](https://github.com/php/php-src) 8.4.27, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.6.0 (branch 3.6.x@a8a0c26, 2026-11-05), [elcreator/alattex](https://github.com/elcreator/aLatteX) 0.5.1, [elcreator/aphalcon](https://github.com/elcreator/aPhalcon) dev-local (evo/aPhalcon@53a53d7414ce1dd1), [illuminate/database](https://github.com/illuminate/database) v13.38.0, [latte/latte](https://github.com/nette/latte) v3.1.7, [phalcon (extension)](https://github.com/phalcon/cphalcon) 5.23.0, [FrankenPHP](https://github.com/php/frankenphp) 1.13.5, worker application new per request, worker requests 500 per worker, then a restart, workers 8 |
 | evo-phalcon-worker-keep | [PHP](https://github.com/php/php-src) 8.4.27, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.6.0 (branch 3.6.x@a8a0c26, 2026-11-05), [elcreator/alattex](https://github.com/elcreator/aLatteX) 0.5.1, [elcreator/aphalcon](https://github.com/elcreator/aPhalcon) dev-local (evo/aPhalcon@53a53d7414ce1dd1), [illuminate/database](https://github.com/illuminate/database) v13.38.0, [latte/latte](https://github.com/nette/latte) v3.1.7, [phalcon (extension)](https://github.com/phalcon/cphalcon) 5.23.0, [FrankenPHP](https://github.com/php/frankenphp) 1.13.5, worker application kept per worker (EVO_WORKER_KEEP_APP=1), worker requests 500 per worker, then a restart, workers 8 |
 | evo-frankenphp | [PHP](https://github.com/php/php-src) 8.4.27, [Evolution CMS](https://github.com/evolution-cms/evolution) 3.6.0 (branch 3.6.x@a8a0c26, 2026-11-05), [illuminate/database](https://github.com/illuminate/database) v13.38.0, [FrankenPHP](https://github.com/php/frankenphp) 1.13.5, PHP lifecycle classic FrankenPHP; new application per request, PHP threads 8 |
-| drupal | [PHP](https://github.com/php/php-src) 8.4.27, [drupal/core](https://github.com/drupal/core) 11.4.11, [drush/drush](https://github.com/drush-ops/drush) 13.8.0, [symfony/http-foundation](https://github.com/symfony/http-foundation) v7.4.21, [symfony/http-kernel](https://github.com/symfony/http-kernel) v7.4.21, [twig/twig](https://github.com/twigphp/Twig) v3.30.0 |
-| typo3 | [PHP](https://github.com/php/php-src) 8.4.27, [doctrine/dbal](https://github.com/doctrine/dbal) 4.4.4, [symfony/http-foundation](https://github.com/symfony/http-foundation) v7.4.19, [typo3/cms-core](https://github.com/TYPO3/typo3) v14.3.7, [typo3fluid/fluid](https://github.com/TYPO3/Fluid) 5.3.2 |
-| winter | [PHP](https://github.com/php/php-src) 8.4.27, [doctrine/dbal](https://github.com/doctrine/dbal) 2.13.9, [laravel/framework](https://github.com/laravel/framework) v9.52.23, [symfony/http-foundation](https://github.com/symfony/http-foundation) v6.4.50, [twig/twig](https://github.com/twigphp/Twig) v3.30.0, [winter/storm](https://github.com/wintercms/storm) v1.2.15, [winter/wn-cms-module](https://github.com/wintercms/wn-cms-module) v1.2.15 |
-| modx | [PHP](https://github.com/php/php-src) 8.4.27, [MODX Revolution](https://github.com/modxcms/revolution) 3.2.4-pl, [xpdo/xpdo](https://github.com/modxcms/xpdo) v3.1.7 |
+| drupal | [PHP](https://github.com/php/php-src) 8.4.28, [drupal/core](https://github.com/drupal/core) 11.4.14, [drush/drush](https://github.com/drush-ops/drush) 13.8.1, [symfony/http-foundation](https://github.com/symfony/http-foundation) v7.4.24, [symfony/http-kernel](https://github.com/symfony/http-kernel) v7.4.24, [twig/twig](https://github.com/twigphp/Twig) v3.31.1 |
+| typo3 | [PHP](https://github.com/php/php-src) 8.4.28, [doctrine/dbal](https://github.com/doctrine/dbal) 4.4.4, [symfony/http-foundation](https://github.com/symfony/http-foundation) v7.4.19, [typo3/cms-core](https://github.com/TYPO3/typo3) v14.3.7, [typo3fluid/fluid](https://github.com/TYPO3/Fluid) 5.3.2 |
+| winter | [PHP](https://github.com/php/php-src) 8.4.28, [doctrine/dbal](https://github.com/doctrine/dbal) 2.13.9, [laravel/framework](https://github.com/laravel/framework) v9.52.23, [symfony/http-foundation](https://github.com/symfony/http-foundation) v6.4.50, [twig/twig](https://github.com/twigphp/Twig) v3.30.0, [winter/storm](https://github.com/wintercms/storm) v1.2.15, [winter/wn-cms-module](https://github.com/wintercms/wn-cms-module) v1.2.15 |
+| modx | [PHP](https://github.com/php/php-src) 8.4.28, [MODX Revolution](https://github.com/modxcms/revolution) 3.2.4-pl, [xpdo/xpdo](https://github.com/modxcms/xpdo) v3.1.7 |
 | wordpress-gantry | [PHP](https://github.com/php/php-src) 8.4.27, [WordPress](https://github.com/WordPress/WordPress) 7.1.4, [classic-editor](https://github.com/WordPress/classic-editor) 1.7.0, [gantry5](https://github.com/gantry/gantry5) 5.6.7, [g5_hydrogen](https://github.com/gantry/gantry5) 5.6.7, [timber/timber](https://github.com/timber/timber) 1.24.1, [twig/twig](https://github.com/twigphp/Twig) v2.16.1 |
 
 ### Guest workload (wrk2, constant offered rate)
 
 | Stack | JIT | Offered | Achieved rps | p50 | p99 | Non-2xx | PHP peak/request (script median) | PHP alloc peak p95 | PHP container peak RSS | PHP container footprint (with page cache) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| evo-parser (3.5.12) | off | 30 | 30.38 | 86.65ms | 394.24ms | 0 | 0.7 MiB | 2.0 MiB | 27.0 MiB | - |
+| evo-parser (3.5.12) | tracing | 30 | 30.37 | 83.97ms | 332.54ms | 0 | 0.8 MiB | 2.0 MiB | 28.7 MiB | - |
 | evo-parser (3.5.9) | off | 30 | 30.38 | 35.39ms | 110.33ms | 0 | 0.7 MiB | 2.0 MiB | 27.1 MiB | - |
 | evo-parser (3.5.9) | tracing | 30 | 30.37 | 35.81ms | 65.92ms | 0 | 0.8 MiB | 2.0 MiB | 28.9 MiB | - |
 | evo-parser (3.5.9 3.5.x@6413fdc) | off | 30 | 30.38 | 36.22ms | 243.33ms | 0 | 0.7 MiB | 2.0 MiB | 22.0 MiB | - |
 | evo-parser (3.5.9 3.5.x@6413fdc) | tracing | 30 | 30.38 | 34.37ms | 244.48ms | 0 | 0.8 MiB | 2.0 MiB | 24.2 MiB | - |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | off | 30 | 30.38 | 43.55ms | 251.39ms | 0 | 0.8 MiB | 2.0 MiB | 27.3 MiB | - |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | tracing | 30 | 30.38 | 41.76ms | 238.46ms | 0 | 0.8 MiB | 2.0 MiB | 29.4 MiB | - |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | off | 30 | 30.37 | 70.59ms | 233.85ms | 0 | 0.8 MiB | 2.0 MiB | 27.3 MiB | - |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | tracing | 30 | 30.37 | 71.36ms | 252.54ms | 0 | 0.8 MiB | 2.0 MiB | 29.2 MiB | - |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | off | 30 | 30.38 | 42.21ms | 235.90ms | 0 | 0.9 MiB | 2.0 MiB | 23.9 MiB | - |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | tracing | 30 | 30.38 | 38.33ms | 205.31ms | 0 | 0.9 MiB | 2.0 MiB | 26.2 MiB | - |
 | evo-latte (3.5.9 · aLatteX 0.5.1) | off | 30 | 30.38 | 38.53ms | 74.05ms | 0 | 0.9 MiB | 2.0 MiB | 29.0 MiB | - |
@@ -427,12 +433,14 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 | evo-frankenphp (3.6.0 3.6.x@a8a0c26 · FrankenPHP 1.13.5) | tracing | 30 | 30.38 | 40.64ms | 114.05ms | 0 | 0.8 MiB | 2.0 MiB | 49.8 MiB | - |
 | drupal (11.4.11) | off | 30 | 30.38 | 83.01ms | 158.72ms | 0 | 2.2 MiB | 4.0 MiB | 40.3 MiB | - |
 | drupal (11.4.11) | tracing | 30 | 30.37 | 82.88ms | 198.53ms | 0 | 2.1 MiB | 4.0 MiB | 41.2 MiB | - |
-| typo3 (14.3.7) | off | 30 | 30.37 | 51.84ms | 250.75ms | 0 | 3.1 MiB | 4.0 MiB | 47.3 MiB | - |
-| typo3 (14.3.7) | tracing | 30 | 30.37 | 52.45ms | 97.09ms | 0 | 3.1 MiB | 4.0 MiB | 55.9 MiB | - |
-| winter (1.2.15) | off | 30 | 30.37 | 89.86ms | 170.24ms | 0 | 1.4 MiB | 2.0 MiB | 37.6 MiB | - |
-| winter (1.2.15) | tracing | 30 | 30.38 | 89.73ms | 172.54ms | 0 | 1.4 MiB | 2.0 MiB | 39.6 MiB | - |
-| modx (3.2.4-pl) | off | 30 | 30.38 | 115.20ms | 538.62ms | 0 | 0.7 MiB | 2.0 MiB | 27.2 MiB | - |
-| modx (3.2.4-pl) | tracing | 30 | 30.38 | 107.01ms | 187.65ms | 0 | 0.7 MiB | 2.0 MiB | 30.7 MiB | - |
+| drupal (11.4.14) | off | 30 | 30.16 | 186.75ms | 904.19ms | 0 | 2.2 MiB | 4.0 MiB | 39.2 MiB | - |
+| drupal (11.4.14) | tracing | 30 | 30.06 | 169.60ms | 559.10ms | 0 | 2.2 MiB | 4.0 MiB | 40.5 MiB | - |
+| typo3 (14.3.7) | off | 30 | 30.37 | 103.55ms | 419.07ms | 0 | 3.1 MiB | 4.0 MiB | 47.3 MiB | - |
+| typo3 (14.3.7) | tracing | 30 | 30.37 | 105.34ms | 452.10ms | 0 | 3.1 MiB | 4.0 MiB | 48.4 MiB | - |
+| winter (1.2.15) | off | 30 | 30.26 | 198.01ms | 662.53ms | 0 | 1.4 MiB | 2.0 MiB | 37.3 MiB | - |
+| winter (1.2.15) | tracing | 30 | 30.37 | 182.65ms | 920.06ms | 0 | 1.4 MiB | 2.0 MiB | 39.7 MiB | - |
+| modx (3.2.4-pl) | off | 30 | 30.37 | 182.40ms | 638.46ms | 0 | 0.7 MiB | 2.0 MiB | 27.2 MiB | - |
+| modx (3.2.4-pl) | tracing | 30 | 30.32 | 185.60ms | 652.29ms | 0 | 0.7 MiB | 2.0 MiB | 30.7 MiB | - |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | off | 30 | 30.08 | 194.82ms | 400.64ms | 0 | 4.9 MiB | 6.0 MiB | 85.6 MiB | - |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | tracing | 30 | 30.14 | 255.10ms | 455.68ms | 0 | 4.9 MiB | 6.0 MiB | 86.3 MiB | - |
 
@@ -440,12 +448,16 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 
 | Stack | JIT | login | open-edit | save-edit | open-create | save-create | logout | Total wall |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| evo-parser (3.5.12) | off | 5262.24 / 2599.19 ms | 106.52 / 23.62 ms | 218.19 / 60.26 ms | 183.72 / 27.69 ms | 503.72 / 138.02 ms | 257.17 / 113.26 ms | 11584 ms |
+| evo-parser (3.5.12) | tracing | 4393.5 / 1574.09 ms | 155.6 / 43.96 ms | 220.95 / 64.42 ms | 244.19 / 63.88 ms | 679.72 / 178.01 ms | 200.94 / 121.93 ms | 11908 ms |
 | evo-parser (3.5.9) | off | 4516.74 / 2166.4 ms | 103.73 / 31.88 ms | 224.71 / 56.49 ms | 67.42 / 16.94 ms | 475.43 / 129.38 ms | 139.34 / 75.75 ms | 9346 ms |
 | evo-parser (3.5.9) | tracing | 3135.48 / 930.9 ms | 99.2 / 22.08 ms | 204.42 / 51.8 ms | 70.16 / 14.31 ms | 537.91 / 268.43 ms | 161.28 / 100.02 ms | 8104 ms |
 | evo-parser (3.5.9 3.5.x@6413fdc) | off | 3565.39 / 1376.32 ms | 82.08 / 20.34 ms | 152.93 / 51.13 ms | 70.26 / 16.62 ms | 493.79 / 129.15 ms | 198.63 / 141.95 ms | 7954 ms |
 | evo-parser (3.5.9 3.5.x@6413fdc) | tracing | 3145.19 / 996.8 ms | 69.23 / 20.13 ms | 119.44 / 50.6 ms | 71.13 / 14.93 ms | 474.76 / 133.01 ms | 169.15 / 120.39 ms | 7336 ms |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | off | 3948.73 / 1775.47 ms | 105.04 / 37.75 ms | 173.69 / 53.93 ms | 80.02 / 21.28 ms | 484.18 / 135.31 ms | 155.32 / 91.59 ms | 8901 ms |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | tracing | 3415.8 / 1124.68 ms | 87.26 / 29.31 ms | 227.1 / 51.97 ms | 100.12 / 24.46 ms | 443.85 / 130.62 ms | 152.56 / 87.75 ms | 8075 ms |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | off | 4055.04 / 1312.52 ms | 330.1 / 44.99 ms | 304.62 / 77.06 ms | 201.75 / 28.68 ms | 486.43 / 171.33 ms | 339.46 / 173.21 ms | 10930 ms |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | tracing | 4283.84 / 1360.09 ms | 325.01 / 66.77 ms | 279.33 / 62.1 ms | 118.88 / 26.19 ms | 533.72 / 140.58 ms | 223.53 / 102.71 ms | 11643 ms |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | off | 4109.77 / 1725.28 ms | 81.98 / 34.17 ms | 204.17 / 53.48 ms | 78.55 / 34.49 ms | 506.15 / 144.05 ms | 305.21 / 108.8 ms | 9531 ms |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | tracing | 3430.6 / 1234.92 ms | 116.58 / 40.28 ms | 209.86 / 54.18 ms | 99.81 / 17.6 ms | 541.39 / 150.69 ms | 196.6 / 127.96 ms | 8986 ms |
 | evo-latte (3.5.9 · aLatteX 0.5.1) | off | 3550.61 / 1400.42 ms | 90.95 / 23.79 ms | 211.79 / 48.71 ms | 78.61 / 21.46 ms | 479.27 / 127.01 ms | 124.44 / 69.03 ms | 8382 ms |
@@ -484,12 +496,14 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 | evo-frankenphp (3.6.0 3.6.x@a8a0c26 · FrankenPHP 1.13.5) | tracing | 3801.49 / 1271.86 ms | 102.36 / 27.18 ms | 202.38 / 65.52 ms | 115.85 / 29.04 ms | 551.06 / 202.62 ms | 195.55 / 101.95 ms | 8971 ms |
 | drupal (11.4.11) | off | 229.64 / 115.44 ms | 164.53 / 115.36 ms | 387.38 / 321.41 ms | 92.24 / 45.08 ms | 362.74 / 296.77 ms | 236.81 / 120.6 ms | 5491 ms |
 | drupal (11.4.11) | tracing | 215.95 / 114.42 ms | 151.87 / 105.71 ms | 382.43 / 319.28 ms | 88 / 45.12 ms | 382.64 / 314.61 ms | 228.93 / 111.7 ms | 5422 ms |
-| typo3 (14.3.7) | off | 946.38 / 454.82 ms | 507.54 / 351 ms | 858.8 / 389.02 ms | 387.43 / 302.88 ms | 2001.97 / 1092.23 ms | 289.12 / 126.6 ms | 19776 ms |
-| typo3 (14.3.7) | tracing | 967.91 / 464.89 ms | 500.84 / 158.4 ms | 747.94 / 374.99 ms | 436.79 / 306.73 ms | 2023.85 / 1200.95 ms | 196.01 / 123.93 ms | 20266 ms |
-| winter (1.2.15) | off | 1181.24 / 108.74 ms | 115.24 / 27.53 ms | 125.55 / 37.68 ms | 104.53 / 25.44 ms | 189.52 / 60.57 ms | 134.71 / 74.1 ms | 4310 ms |
-| winter (1.2.15) | tracing | 1168.36 / 105.54 ms | 108.2 / 26.75 ms | 123.22 / 35.58 ms | 108.75 / 24.72 ms | 186.01 / 59.92 ms | 140.01 / 75.8 ms | 4031 ms |
-| modx (3.2.4-pl) | off | 551.9 / 171.93 ms | 631.58 / 213.04 ms | 269.65 / 129.13 ms | 585.05 / 163.99 ms | 1434.04 / 399.14 ms | 482.91 / 116.48 ms | 15285 ms |
-| modx (3.2.4-pl) | tracing | 553.34 / 239.12 ms | 611.94 / 206.28 ms | 265.75 / 99.83 ms | 604.57 / 159.92 ms | 1422.07 / 351.27 ms | 486.5 / 131.93 ms | 15309 ms |
+| drupal (11.4.14) | off | 293.41 / 139.93 ms | 205.62 / 131.16 ms | 404.9 / 321.15 ms | 110.87 / 56.71 ms | 432.93 / 366.54 ms | 790.02 / 302.62 ms | 7465 ms |
+| drupal (11.4.14) | tracing | 255.47 / 129.84 ms | 208.69 / 131.77 ms | 479.17 / 357.71 ms | 139.98 / 62.61 ms | 875.33 / 797.96 ms | 748.01 / 368.99 ms | 11179 ms |
+| typo3 (14.3.7) | off | 1348.92 / 490.78 ms | 772.7 / 354.17 ms | 1164.98 / 416.38 ms | 377.9 / 125.04 ms | 2745.44 / 1052.82 ms | 223.79 / 123.84 ms | 28982 ms |
+| typo3 (14.3.7) | tracing | 2045.19 / 978.01 ms | 875.51 / 423.64 ms | 964.67 / 399.7 ms | 370.26 / 116.29 ms | 2752.38 / 1240.83 ms | 437.38 / 325.97 ms | 27115 ms |
+| winter (1.2.15) | off | 1303.06 / 129.61 ms | 153.85 / 40.84 ms | 136.75 / 42.04 ms | 165.08 / 34.37 ms | 378.76 / 114.25 ms | 446.23 / 238.29 ms | 6208 ms |
+| winter (1.2.15) | tracing | 1494.04 / 301.06 ms | 225.09 / 51.52 ms | 145.07 / 41.48 ms | 195.43 / 37.85 ms | 260.15 / 100.78 ms | 176.11 / 86.47 ms | 6397 ms |
+| modx (3.2.4-pl) | off | 629.75 / 206.38 ms | 708.62 / 238.13 ms | 316.3 / 109.34 ms | 835.59 / 265.37 ms | 1551.95 / 467.22 ms | 500.14 / 126.07 ms | 18226 ms |
+| modx (3.2.4-pl) | tracing | 641.67 / 275.19 ms | 903.28 / 316.74 ms | 309.33 / 103.57 ms | 743.27 / 245.12 ms | 1615.08 / 423.29 ms | 586.68 / 102.13 ms | 20464 ms |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | off | 359.58 / 90.73 ms | 285.43 / 66.82 ms | 525.77 / 125.63 ms | 312.13 / 79.1 ms | 504.86 / 139.27 ms | 230.55 / 68.98 ms | 8903 ms |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | tracing | 364.84 / 82.56 ms | 288.27 / 66.76 ms | 448.37 / 129.54 ms | 792.28 / 168.01 ms | 589.44 / 250.64 ms | 208.69 / 95.56 ms | 14074 ms |
 
@@ -497,6 +511,12 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 
 | Stack | JIT | Side | login | open-edit | save-edit | open-create | save-create | logout | PHP container peak |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| evo-parser (3.5.12) | off | PHP peak (script) | 31.63 MiB | 1.1 MiB | 1 MiB | 1.11 MiB | 1.03 MiB | 0.91 MiB | 53 MiB |
+| evo-parser (3.5.12) | off | Frontend JS heap | 6.7 MiB | 9.98 MiB | 10.39 MiB | 15.6 MiB | 17.29 MiB | 23.4 MiB |  |
+| evo-parser (3.5.12) | off | Frontend DOM nodes | 133185 | 134550 | 134585 | 10281 | 11647 | 14910 |  |
+| evo-parser (3.5.12) | tracing | PHP peak (script) | 31.56 MiB | 1.1 MiB | 1 MiB | 1.11 MiB | 1.03 MiB | 1 MiB | 52.5 MiB |
+| evo-parser (3.5.12) | tracing | Frontend JS heap | 6.68 MiB | 10.75 MiB | 11.13 MiB | 19.03 MiB | 18.82 MiB | 29.56 MiB |  |
+| evo-parser (3.5.12) | tracing | Frontend DOM nodes | 133185 | 22441 | 8036 | 14215 | 13758 | 18930 |  |
 | evo-parser (3.5.9) | off | PHP peak (script) | 31.63 MiB | 1.1 MiB | 1 MiB | 1.11 MiB | 1.04 MiB | 0.9 MiB | 41.2 MiB |
 | evo-parser (3.5.9) | off | Frontend JS heap | 6.71 MiB | 9.01 MiB | 9.75 MiB | 11.97 MiB | 12.96 MiB | 10.81 MiB |  |
 | evo-parser (3.5.9) | off | Frontend DOM nodes | 132623 | 133939 | 134012 | 7636 | 8976 | 4874 |  |
@@ -515,6 +535,12 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 | evo-parser (3.6.0 3.6.x@a8a0c26) | tracing | PHP peak (script) | 32.2 MiB | 1.49 MiB | 1.38 MiB | 1.49 MiB | 1.47 MiB | 1.36 MiB | 48.4 MiB |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | tracing | Frontend JS heap | 12.79 MiB | 14.01 MiB | 13.88 MiB | 11.68 MiB | 11.24 MiB | 8.9 MiB |  |
 | evo-parser (3.6.0 3.6.x@a8a0c26) | tracing | Frontend DOM nodes | 270751 | 243961 | 242546 | 10054 | 6354 | 2725 |  |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | off | PHP peak (script) | 32.19 MiB | 1.46 MiB | 1.36 MiB | 1.44 MiB | 1.39 MiB | 1.29 MiB | 56.6 MiB |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | off | Frontend JS heap | 6.75 MiB | 9.6 MiB | 10.29 MiB | 14.23 MiB | 16.57 MiB | 11.58 MiB |  |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | off | Frontend DOM nodes | 133775 | 5646 | 4246 | 6430 | 7796 | 5089 |  |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | tracing | PHP peak (script) | 32.19 MiB | 1.46 MiB | 1.37 MiB | 1.44 MiB | 1.44 MiB | 1.37 MiB | 60.5 MiB |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | tracing | Frontend JS heap | 6.75 MiB | 10.81 MiB | 11.19 MiB | 19.89 MiB | 17.74 MiB | 9.21 MiB |  |
+| evo-parser (3.6.0 3.6.x@e5be3fa) | tracing | Frontend DOM nodes | 133776 | 136629 | 136644 | 8942 | 10308 | 2733 |  |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | off | PHP peak (script) | 31.49 MiB | 1.11 MiB | 1 MiB | 1.11 MiB | 1.04 MiB | 0.92 MiB | 41.8 MiB |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | off | Frontend JS heap | 8.19 MiB | 9.81 MiB | 10.27 MiB | 10.91 MiB | 11.14 MiB | 8.86 MiB |  |
 | evo-latte (3.5.9 3.5.x@c16d07e · aLatteX 0.5.0) | off | Frontend DOM nodes | 267214 | 249069 | 247692 | 6006 | 6513 | 2560 |  |
@@ -629,24 +655,30 @@ Recorded from the running containers on 2026-11-07T00:30:56Z: PHP 8.4.27, MySQL 
 | drupal (11.4.11) | tracing | PHP peak (script) | 3.19 MiB | 4.97 MiB | 4.3 MiB | 4.76 MiB | 4.31 MiB | 2.88 MiB | 58.7 MiB |
 | drupal (11.4.11) | tracing | Frontend JS heap | 11.9 MiB | 19.73 MiB | 20.9 MiB | 35.01 MiB | 36.11 MiB | 43.89 MiB |  |
 | drupal (11.4.11) | tracing | Frontend DOM nodes | 2498 | 4802 | 5021 | 8865 | 9081 | 11096 |  |
-| typo3 (14.3.7) | off | PHP peak (script) | 6.36 MiB | 7.38 MiB | 7.45 MiB | 6.63 MiB | 7.03 MiB | 4.55 MiB | 131.6 MiB |
-| typo3 (14.3.7) | off | Frontend JS heap | 34.03 MiB | 60.79 MiB | 61.58 MiB | 80.19 MiB | 104.98 MiB | 104.98 MiB |  |
-| typo3 (14.3.7) | off | Frontend DOM nodes | 32098 | 56054 | 64728 | 117146 | 111982 | 112266 |  |
-| typo3 (14.3.7) | tracing | PHP peak (script) | 6.42 MiB | 7.39 MiB | 7.45 MiB | 6.63 MiB | 7.03 MiB | 4.55 MiB | 78.1 MiB |
-| typo3 (14.3.7) | tracing | Frontend JS heap | 28.72 MiB | 64.66 MiB | 64.79 MiB | 124.87 MiB | 130.76 MiB | 132.19 MiB |  |
-| typo3 (14.3.7) | tracing | Frontend DOM nodes | 25858 | 60430 | 69090 | 147323 | 164767 | 165135 |  |
-| winter (1.2.15) | off | PHP peak (script) | 1.88 MiB | 1.96 MiB | 1.48 MiB | 1.95 MiB | 1.96 MiB | 1.35 MiB | 41.2 MiB |
-| winter (1.2.15) | off | Frontend JS heap | 23.46 MiB | 22.71 MiB | 22.77 MiB | 48.55 MiB | 54.27 MiB | 63.34 MiB |  |
-| winter (1.2.15) | off | Frontend DOM nodes | 4890 | 4213 | 2513 | 9523 | 10421 | 14453 |  |
-| winter (1.2.15) | tracing | PHP peak (script) | 1.94 MiB | 1.96 MiB | 1.5 MiB | 1.95 MiB | 1.96 MiB | 1.35 MiB | 41.9 MiB |
-| winter (1.2.15) | tracing | Frontend JS heap | 23.41 MiB | 24.49 MiB | 23.73 MiB | 39.55 MiB | 44.88 MiB | 59.42 MiB |  |
-| winter (1.2.15) | tracing | Frontend DOM nodes | 4890 | 4206 | 4239 | 5976 | 6874 | 10906 |  |
-| modx (3.2.4-pl) | off | PHP peak (script) | 1.05 MiB | 0.95 MiB | 0.74 MiB | 0.92 MiB | 0.96 MiB | 0.74 MiB | 32.1 MiB |
-| modx (3.2.4-pl) | off | Frontend JS heap | 25.46 MiB | 26.3 MiB | 29.23 MiB | 43.07 MiB | 42.76 MiB | 41.56 MiB |  |
-| modx (3.2.4-pl) | off | Frontend DOM nodes | 9703 | 8433 | 8568 | 12039 | 9604 | 10448 |  |
-| modx (3.2.4-pl) | tracing | PHP peak (script) | 1.2 MiB | 0.96 MiB | 0.74 MiB | 0.92 MiB | 0.96 MiB | 0.74 MiB | 32.8 MiB |
-| modx (3.2.4-pl) | tracing | Frontend JS heap | 25.25 MiB | 33.06 MiB | 27.41 MiB | 51.74 MiB | 56.96 MiB | 75.52 MiB |  |
-| modx (3.2.4-pl) | tracing | Frontend DOM nodes | 9792 | 6825 | 6979 | 17209 | 18815 | 24771 |  |
+| drupal (11.4.14) | off | PHP peak (script) | 3.17 MiB | 5.02 MiB | 4.43 MiB | 4.89 MiB | 4.43 MiB | 3 MiB | 60 MiB |
+| drupal (11.4.14) | off | Frontend JS heap | 11.98 MiB | 19.8 MiB | 20.96 MiB | 35 MiB | 36.1 MiB | 43.91 MiB |  |
+| drupal (11.4.14) | off | Frontend DOM nodes | 2498 | 4799 | 5015 | 8856 | 9075 | 11090 |  |
+| drupal (11.4.14) | tracing | PHP peak (script) | 3.22 MiB | 5.08 MiB | 4.44 MiB | 4.96 MiB | 4.44 MiB | 3 MiB | 59.5 MiB |
+| drupal (11.4.14) | tracing | Frontend JS heap | 11.91 MiB | 19.76 MiB | 20.93 MiB | 35.43 MiB | 36.14 MiB | 43.95 MiB |  |
+| drupal (11.4.14) | tracing | Frontend DOM nodes | 2501 | 4805 | 5024 | 8862 | 9078 | 11093 |  |
+| typo3 (14.3.7) | off | PHP peak (script) | 6.36 MiB | 7.38 MiB | 7.45 MiB | 6.63 MiB | 7.03 MiB | 4.55 MiB | 71.8 MiB |
+| typo3 (14.3.7) | off | Frontend JS heap | 36.71 MiB | 43.31 MiB | 37 MiB | 38.69 MiB | 36.9 MiB | 52.05 MiB |  |
+| typo3 (14.3.7) | off | Frontend DOM nodes | 32981 | 38566 | 38991 | 36177 | 36809 | 41036 |  |
+| typo3 (14.3.7) | tracing | PHP peak (script) | 6.42 MiB | 7.39 MiB | 7.45 MiB | 6.63 MiB | 7.03 MiB | 4.55 MiB | 144.3 MiB |
+| typo3 (14.3.7) | tracing | Frontend JS heap | 36.73 MiB | 43.39 MiB | 36.55 MiB | 38.68 MiB | 45.47 MiB | 79.14 MiB |  |
+| typo3 (14.3.7) | tracing | Frontend DOM nodes | 32783 | 38456 | 38803 | 36190 | 43298 | 75349 |  |
+| winter (1.2.15) | off | PHP peak (script) | 1.86 MiB | 1.95 MiB | 1.42 MiB | 1.93 MiB | 1.95 MiB | 1.34 MiB | 40.6 MiB |
+| winter (1.2.15) | off | Frontend JS heap | 23.55 MiB | 24.66 MiB | 20.52 MiB | 35.52 MiB | 33.5 MiB | 42.56 MiB |  |
+| winter (1.2.15) | off | Frontend DOM nodes | 4896 | 4230 | 2496 | 4224 | 3347 | 3836 |  |
+| winter (1.2.15) | tracing | PHP peak (script) | 1.92 MiB | 1.95 MiB | 1.48 MiB | 1.94 MiB | 1.95 MiB | 1.34 MiB | 41.2 MiB |
+| winter (1.2.15) | tracing | Frontend JS heap | 23.75 MiB | 21.97 MiB | 22.85 MiB | 45.71 MiB | 50.66 MiB | 58.43 MiB |  |
+| winter (1.2.15) | tracing | Frontend DOM nodes | 4902 | 2480 | 2513 | 7041 | 7946 | 11971 |  |
+| modx (3.2.4-pl) | off | PHP peak (script) | 1.01 MiB | 0.95 MiB | 0.74 MiB | 0.92 MiB | 0.96 MiB | 0.74 MiB | 32 MiB |
+| modx (3.2.4-pl) | off | Frontend JS heap | 25.3 MiB | 29.66 MiB | 27.5 MiB | 37.51 MiB | 46.94 MiB | 44.49 MiB |  |
+| modx (3.2.4-pl) | off | Frontend DOM nodes | 9787 | 9243 | 9542 | 6749 | 9485 | 7564 |  |
+| modx (3.2.4-pl) | tracing | PHP peak (script) | 1.17 MiB | 0.96 MiB | 0.74 MiB | 0.92 MiB | 0.96 MiB | 0.74 MiB | 32.8 MiB |
+| modx (3.2.4-pl) | tracing | Frontend JS heap | 25.53 MiB | 23.48 MiB | 26.3 MiB | 39.27 MiB | 51.35 MiB | 62.18 MiB |  |
+| modx (3.2.4-pl) | tracing | Frontend DOM nodes | 9702 | 4161 | 4429 | 9167 | 11997 | 17697 |  |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | off | PHP peak (script) | 4.58 MiB | 4.58 MiB | 4.58 MiB | 4.58 MiB | 4.58 MiB | 3.17 MiB | 60.8 MiB |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | off | Frontend JS heap | 45.48 MiB | 121.54 MiB | 135.84 MiB | 269.63 MiB | 243.76 MiB | 105.77 MiB |  |
 | wordpress-gantry (7.1.4 · Gantry 5.6.7) | off | Frontend DOM nodes | 1947 | 19079 | 22870 | 48613 | 45084 | 14854 |  |
